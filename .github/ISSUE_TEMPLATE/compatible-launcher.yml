@@ -1,0 +1,60 @@
+name: Compatible launcher report
+description: Add or update a launcher in the README's compatible launchers table.
+title: "[Compatible launcher] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tested Sofadrop with another launcher, or building one? Share what works and any limitations so it can be added to the compatible launchers table.
+  - type: input
+    id: launcher
+    attributes:
+      label: Launcher name & link
+      description: Name and website or repository link.
+      placeholder: "Example Launcher — https://github.com/owner/launcher"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Launcher version
+      placeholder: "1.2.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      description: How Sofadrop works with this launcher.
+      options:
+        - Native wallpaper plugin
+        - Folder-based
+        - Channels only
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works
+      description: Tick everything you tested successfully.
+      options:
+        - label: Static wallpapers
+        - label: Scrolling synopsis videos
+        - label: ▶ open-title button
+        - label: Focused card
+        - label: Android TV home screen channels
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations / quirks
+      description: Anything that does not work, needs a setting, or behaves differently.
+      placeholder: e.g. requires Premium, caps the set to 100 wallpapers, no focused-card events...
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Device / Android TV version
+      placeholder: "Chromecast with Google TV (Android 12), Shield (Android 11)..."
+    validations:
+      required: true
